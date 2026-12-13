@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disequazioni goniometriche — passaggi animati</title>
+<meta name="claude:search" content="Interactive solver for trigonometric inequalities from a textbook, exercises 538-554 and 562-591. Pick an exercise and step through the solution: each step appears in turn while sign circles for each factor draw themselves around a unit circle, ending with the solution arcs in green. A step-by-step math tutor, like an animated worked-solutions key.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--desk:#d9cfbf;--paper:#fffef9;--grid:#cfe0ef;--margin:#e8a0a0;--ink:#1f3a93;--pencil:#4b5563;--pos:#1f4fd1;--neg:#d62828;--sol:#16803c;--acc:#f4a300;--mark:#fff27a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:Kalam,"Comic Sans MS",cursive;font-size:17px;color:var(--ink);background:var(--desk) radial-gradient(circle at 20% 10%,#e6ddcf,transparent 60%)}
+.paper{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;box-shadow:0 1px 0 #e9e4d8,0 10px 30px rgba(60,40,10,.18);border-radius:4px 10px 10px 4px}
+header{padding:20px 26px 6px}h1{font-family:Caveat,cursive;font-size:42px;line-height:1;margin:0;color:#24324f}header p{margin:6px 0 0;color:#4a4036;font-size:16px}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;padding:12px 22px 34px;max-width:1500px}
+nav{padding:14px 14px 14px 18px;align-self:start;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;transform:rotate(-.4deg)}
+nav h3{font-family:Caveat,cursive;font-size:24px;color:var(--neg);margin:8px 2px 6px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.grid button{font:700 16px Kalam,cursive;border:2px solid #9fb3d1;background:var(--paper);border-radius:12px 9px 13px 8px;padding:5px 0;cursor:pointer;color:var(--ink);position:relative}
+.grid button:hover{background:var(--mark)}.grid button.circ::after{content:"";position:absolute;inset:-4px -3px;border:2.5px solid var(--acc);border-radius:50% 46% 52% 48%;transform:rotate(-6deg);pointer-events:none}
+.grid button.done{background:#dff3e4}.grid button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.leg{font-size:14px;color:var(--pencil);margin-top:12px;line-height:1.4}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,450px);gap:18px;align-items:start}
+.card{position:relative;padding:18px 22px 22px 64px}
+.card::before{content:"";position:absolute;left:44px;top:0;bottom:0;border-left:2px solid var(--margin)}
+.card::after{content:"";position:absolute;left:12px;top:24px;bottom:24px;width:14px;background:radial-gradient(circle,#d9cfbf 5px,transparent 6px) 0 0/14px 34px repeat-y}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.num{font-family:Caveat,cursive;font-weight:700;font-size:38px;color:var(--neg);line-height:1}
+.chip{font-size:15px;color:var(--pencil);border-bottom:2px wavy #9fb3d1}
+.stmt{font-size:24px;margin:10px 0 4px;overflow-x:auto;padding:6px 0}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.ctrls button{font:400 16px Kalam,cursive;border:2px solid var(--ink);background:var(--paper);border-radius:14px 10px 15px 9px;padding:6px 14px;cursor:pointer;color:var(--ink);min-height:44px}
+.ctrls button.pri{background:var(--ink);color:#fff}.ctrls button:disabled{opacity:.35;cursor:default}
+.prog{height:6px;background:repeating-linear-gradient(90deg,#c9d6e6 0 6px,transparent 6px 10px);border-radius:9px;overflow:hidden;margin:10px 0 14px}.prog i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.steps{display:flex;flex-direction:column;gap:4px}
+.step{display:flex;gap:12px;padding:6px 8px;line-height:2.2;font-size:18px;border-radius:6px}
+.step b{flex:0 0 30px;font-family:Caveat,cursive;font-size:26px;color:var(--neg);line-height:1.6}
+.step.cur>div{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,transparent 88%);box-decoration-break:clone;-webkit-box-decoration-break:clone;display:inline}
+.step.enter{animation:write .7s ease-out}
+@keyframes write{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.ans{margin-top:14px;border:3px solid var(--sol);border-radius:22px 14px 26px 12px/14px 22px 12px 24px;padding:10px 16px;color:var(--sol);animation:write .9s;transform:rotate(-.3deg)}
+.ans h4{margin:0;font-family:Caveat,cursive;font-size:28px;font-weight:700}
+.ans .m{font-size:20px;line-height:2.5;padding:2px 0}.ans .alt{font-size:17px;color:#2f6b45}
+.note{margin-top:8px;background:var(--mark);padding:6px 10px;font-size:16px;color:#5b3b00;transform:rotate(.4deg);box-shadow:2px 3px 0 rgba(0,0,0,.08)}
+.gcard{position:sticky;top:10px;padding:16px;transform:rotate(.35deg)}.gcard::before,.gcard::after{display:none}svg{width:100%;height:auto;display:block}
+.fl{display:flex;flex-direction:column;gap:2px;margin-top:4px;font-size:16px}
+.fl div{display:flex;align-items:center;gap:8px;opacity:.3;transition:opacity .4s}.fl div.on{opacity:1}
+.fl span.r{font-size:15px;color:var(--pencil);min-width:70px}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--pencil);margin-top:8px}
+.key i{display:inline-block;width:24px;height:0;border-top:3px solid;vertical-align:middle;margin-right:4px}
+.exnav{display:flex;justify-content:space-between;margin-top:16px}.exnav button{font:400 17px Kalam,cursive;border:none;background:none;color:var(--ink);cursor:pointer;text-decoration:underline wavy #9fb3d1}
+.katex{font-size:1.08em}
+@media (max-width:1100px){main{grid-template-columns:1fr}.gcard{position:static}}
+@media (max-width:760px){.wrap{grid-template-columns:1fr;padding:8px}nav{position:static;max-height:none;transform:none}.grid{grid-template-columns:repeat(6,1fr)}.card{padding-left:40px}.card::before{left:28px}.card::after{left:6px}}
+</style></head><body>
+<header><h1>Disequazioni goniometriche — pagg. 890, 892, 893</h1>
+<p>Scegli un esercizio, poi premi <b>Avanti</b> (o → / spazio) per i passaggi, oppure <b>▶ Riproduci</b> per farli scorrere da soli. Gli esercizi cerchiati sul libro hanno l'anello arancione.</p></header>
+<div class="wrap"><nav id="nav" class="paper"></nav><main>
+<section class="card paper"><div class="top"><span class="num" id="num"></span><span class="chip" id="dom"></span><span class="chip" id="pg"></span></div>
+<div class="stmt" id="stmt"></div>
+<div class="ctrls"><button id="bPrev">← Indietro</button><button id="bNext" class="pri">Avanti →</button><button id="bPlay">▶ Riproduci</button><button id="bAll">Mostra tutto</button><button id="bReset">↺ Ricomincia</button></div>
+<div class="prog"><i id="prog"></i></div>
+<div class="steps" id="steps"></div><div id="ansbox"></div>
+<div class="exnav"><button id="exPrev">‹ esercizio precedente</button><button id="exNext">esercizio successivo ›</button></div>
+</section>
+<section class="card gcard paper"><svg id="svg" viewBox="-235 -235 470 470"></svg>
+<div class="fl" id="fl"></div>
+<div class="key"><span><i style="border-color:var(--pos)"></i>positivo</span><span><i style="border-color:var(--neg);border-top-style:dashed"></i>negativo</span><span>● zero</span><span>○ non esiste</span><span><i style="border-color:var(--sol);border-top-width:6px"></i>soluzione</span></div>
+</section></main></div>
+<script>
+const R = String.raw;
+const S = Math.sin, C = Math.cos, T = Math.tan, PI = Math.PI;
+const cot = x => C(x) / S(x);
+const s = (t, g, fin) => ({ t, g, fin });
+const f = (l, fn, d) => ({ l, f: fn, d: !!d });
+
+const EX = [
+/* ===================== PAG. 890 — in R ===================== */
+{ n:538, pg:890, dom:'R', q:R`2\sin^2 x-1\le 0`, rel:'<=',
+  o:x=>2*S(x)**2-1,
+  fac:[f(R`2\sin^2x-1`,x=>2*S(x)**2-1)],
+  pts:['1/4','3/4','5/4','7/4'], ex:[],
+  steps:[
+   s(R`È di 2° grado in $\sin x$. Isoliamo il quadrato: $\sin^2 x\le \frac12$.`),
+   s(R`Estraiamo la radice (attenzione al valore assoluto): $-\frac{\sqrt2}{2}\le \sin x\le \frac{\sqrt2}{2}$.`),
+   s(R`$\sin x=\pm\frac{\sqrt2}{2}$ per $x=\frac{\pi}{4},\ \frac34\pi,\ \frac54\pi,\ \frac74\pi$. Ecco il segno di $2\sin^2x-1$ sulla circonferenza.`,1),
+   s(R`Servono i tratti $\le 0$: gli archi "a cavallo" dell'asse $x$, estremi compresi.`,1,true),
+   s(R`Gli archi si ripetono ogni $\pi$, quindi la soluzione si scrive con $+k\pi$.`)],
+  ans:R`\frac34\pi+k\pi\le x\le\frac54\pi+k\pi`, alt:R`\text{equivale a } -\frac{\pi}{4}+k\pi\le x\le\frac{\pi}{4}+k\pi` },
+
+{ n:539, pg:890, dom:'R', q:R`\cos^2 x-\frac14\le 0`, rel:'<=',
+  o:x=>C(x)**2-0.25,
+  fac:[f(R`\cos^2x-\frac14`,x=>C(x)**2-0.25)],
+  pts:['1/3','2/3','4/3','5/3'], ex:[],
+  steps:[
+   s(R`Isoliamo il quadrato: $\cos^2 x\le\frac14$.`),
+   s(R`Radice: $-\frac12\le\cos x\le\frac12$.`),
+   s(R`$\cos x=\frac12$ per $x=\pm\frac{\pi}{3}$; $\cos x=-\frac12$ per $x=\frac23\pi,\ \frac43\pi$. Segno di $\cos^2x-\frac14$:`,1),
+   s(R`Teniamo i tratti $\le0$: gli archi intorno all'asse $y$.`,1,true),
+   s(R`Si ripetono ogni $\pi$.`)],
+  ans:R`\frac{\pi}{3}+k\pi\le x\le\frac23\pi+k\pi` },
+
+{ n:540, pg:890, dom:'R', q:R`2\cos^2 x+\cos x\ge 0`, rel:'>=',
+  o:x=>2*C(x)**2+C(x),
+  fac:[f(R`\cos x`,C), f(R`2\cos x+1`,x=>2*C(x)+1)],
+  pts:['1/2','2/3','4/3','3/2'], ex:[],
+  steps:[
+   s(R`Raccogliamo $\cos x$: $\ \cos x\,(2\cos x+1)\ge0$. Studiamo il segno dei due fattori.`),
+   s(R`1° fattore: $\cos x\ge0$ per $-\frac{\pi}{2}\le x\le\frac{\pi}{2}$ (circonferenza interna).`,1),
+   s(R`2° fattore: $2\cos x+1\ge0 \iff \cos x\ge-\frac12$, cioè $-\frac23\pi\le x\le\frac23\pi$.`,2),
+   s(R`Regola dei segni: il prodotto è $\ge0$ dove i segni sono concordi o un fattore è nullo.`,2,true),
+   s(R`In pratica: $\cos x\ge0 \ \lor\ \cos x\le-\frac12$.`)],
+  ans:R`-\frac{\pi}{2}+2k\pi\le x\le\frac{\pi}{2}+2k\pi\ \lor\ \frac23\pi+2k\pi\le x\le\frac43\pi+2k\pi` },
+
+{ n:541, pg:890, dom:'R', q:R`\tan^2 x-1\ge 0`, rel:'>=',
+  o:x=>T(x)**2-1,
+  fac:[f(R`\tan x-1`,x=>T(x)-1), f(R`\tan x+1`,x=>T(x)+1)],
+  pts:['1/4','1/2','3/4','5/4','3/2','7/4'], ex:['1/2','3/2'],
+  steps:[
+   s(R`C.E.: $\tan x$ esiste per $x\ne\frac{\pi}{2}+k\pi$.`),
+   s(R`Differenza di quadrati: $(\tan x-1)(\tan x+1)\ge0$.`),
+   s(R`$\tan x-1\ge0\iff\tan x\ge1$: $\frac{\pi}{4}\le x<\frac{\pi}{2}$ e $\frac54\pi\le x<\frac32\pi$.`,1),
+   s(R`$\tan x+1\ge0\iff\tan x\ge-1$: $0\le x<\frac{\pi}{2}$, $\frac34\pi\le x<\frac32\pi$, $\frac74\pi\le x<2\pi$.`,2),
+   s(R`Prodotto $\ge0$: in pratica $|\tan x|\ge1$.`,2,true)],
+  ans:R`\frac{\pi}{4}+k\pi\le x<\frac{\pi}{2}+k\pi\ \lor\ \frac{\pi}{2}+k\pi<x\le\frac34\pi+k\pi` },
+
+{ n:542, pg:890, dom:'R', q:R`3-\cot^2 x\le 0`, rel:'<=',
+  o:x=>3-cot(x)**2,
+  fac:[f(R`\sqrt3-\cot x`,x=>Math.sqrt(3)-cot(x)), f(R`\sqrt3+\cot x`,x=>Math.sqrt(3)+cot(x))],
+  pts:['0','1/6','5/6','1','7/6','11/6'], ex:['0','1'],
+  steps:[
+   s(R`C.E.: $\cot x$ esiste se $\sin x\ne0$, cioè $x\ne k\pi$.`),
+   s(R`Differenza di quadrati: $(\sqrt3-\cot x)(\sqrt3+\cot x)\le0$.`),
+   s(R`$\sqrt3-\cot x>0\iff\cot x<\sqrt3$: $\frac{\pi}{6}<x<\pi$ (e $+\pi$).`,1),
+   s(R`$\sqrt3+\cot x>0\iff\cot x>-\sqrt3$: $0<x<\frac56\pi$ (e $+\pi$).`,2),
+   s(R`Prodotto $\le0$: in pratica $|\cot x|\ge\sqrt3$.`,2,true)],
+  ans:R`\frac56\pi+k\pi\le x\le\frac76\pi+k\pi\ \land\ x\ne\pi+k\pi`, alt:R`\text{cioè } -\frac{\pi}{6}+k\pi\le x\le\frac{\pi}{6}+k\pi,\ x\ne k\pi` },
+
+{ n:543, pg:890, dom:'R', q:R`2\sin^2 x+\sqrt3\sin x\ge 0`, rel:'>=',
+  o:x=>2*S(x)**2+Math.sqrt(3)*S(x),
+  fac:[f(R`\sin x`,S), f(R`2\sin x+\sqrt3`,x=>2*S(x)+Math.sqrt(3))],
+  pts:['0','1','4/3','5/3'], ex:[],
+  steps:[
+   s(R`Raccogliamo: $\sin x\,(2\sin x+\sqrt3)\ge0$.`),
+   s(R`$\sin x\ge0$ per $0\le x\le\pi$.`,1),
+   s(R`$2\sin x+\sqrt3\ge0\iff\sin x\ge-\frac{\sqrt3}{2}$: tutto tranne $\frac43\pi<x<\frac53\pi$.`,2),
+   s(R`Prodotto $\ge0$: in pratica $\sin x\ge0\ \lor\ \sin x\le-\frac{\sqrt3}{2}$.`,2,true)],
+  ans:R`2k\pi\le x\le\pi+2k\pi\ \lor\ \frac43\pi+2k\pi\le x\le\frac53\pi+2k\pi` },
+
+{ n:544, pg:890, dom:'R', q:R`3\tan^2 x+\sqrt3\tan x\le 0`, rel:'<=',
+  o:x=>3*T(x)**2+Math.sqrt(3)*T(x),
+  fac:[f(R`\tan x`,T), f(R`3\tan x+\sqrt3`,x=>3*T(x)+Math.sqrt(3))],
+  pts:['0','1/2','5/6','1','3/2','11/6'], ex:['1/2','3/2'],
+  steps:[
+   s(R`C.E.: $x\ne\frac{\pi}{2}+k\pi$.`),
+   s(R`Raccogliamo: $\tan x\,(3\tan x+\sqrt3)\le0$.`),
+   s(R`$\tan x\ge0$: $0\le x<\frac{\pi}{2}$, $\pi\le x<\frac32\pi$.`,1),
+   s(R`$3\tan x+\sqrt3\ge0\iff\tan x\ge-\frac{\sqrt3}{3}$: fuori da $\frac{\pi}{2}<x<\frac56\pi$ (e $+\pi$).`,2),
+   s(R`Prodotto $\le0$: in pratica $-\frac{\sqrt3}{3}\le\tan x\le0$.`,2,true)],
+  ans:R`\frac56\pi+k\pi\le x\le\pi+k\pi`, alt:R`\text{cioè } -\frac{\pi}{6}+k\pi\le x\le k\pi` },
+
+{ n:545, pg:890, dom:'R', q:R`\cos^2 x-\cos x\ge 0`, rel:'>=',
+  o:x=>C(x)**2-C(x),
+  fac:[f(R`\cos x`,C), f(R`\cos x-1`,x=>C(x)-1)],
+  pts:['0','1/2','3/2'], ex:[],
+  steps:[
+   s(R`Raccogliamo: $\cos x\,(\cos x-1)\ge0$.`),
+   s(R`$\cos x\ge0$ per $-\frac{\pi}{2}\le x\le\frac{\pi}{2}$.`,1),
+   s(R`$\cos x-1\le0$ sempre (perché $\cos x\le1$): è nullo solo in $x=2k\pi$.`,2),
+   s(R`Prodotto $\ge0$: dove $\cos x\le0$, più il punto isolato $x=0$ in cui il 2° fattore si annulla.`,2,true)],
+  ans:R`\frac{\pi}{2}+2k\pi\le x\le\frac32\pi+2k\pi\ \lor\ x=2k\pi` },
+
+{ n:546, pg:890, dom:'R', q:R`\cos 2x+\cos x< 0`, rel:'<',
+  o:x=>C(2*x)+C(x),
+  fac:[f(R`2\cos x-1`,x=>2*C(x)-1), f(R`\cos x+1`,x=>C(x)+1)],
+  pts:['1/3','1','5/3'], ex:[],
+  steps:[
+   s(R`Duplicazione: $\cos2x=2\cos^2x-1$, quindi $2\cos^2x+\cos x-1<0$.`),
+   s(R`Con $t=\cos x$: $2t^2+t-1=0 \Rightarrow t=\frac12,\ t=-1$. Scomponiamo: $(2\cos x-1)(\cos x+1)<0$.`),
+   s(R`$2\cos x-1>0\iff\cos x>\frac12$: $-\frac{\pi}{3}<x<\frac{\pi}{3}$.`,1),
+   s(R`$\cos x+1\ge0$ sempre, e vale $0$ solo in $x=\pi$.`,2),
+   s(R`Prodotto $<0$ (strettamente): $-1<\cos x<\frac12$, quindi $x=\pi$ va escluso.`,2,true)],
+  ans:R`\frac{\pi}{3}+2k\pi<x<\frac53\pi+2k\pi\ \land\ x\ne\pi+2k\pi` },
+
+{ n:547, pg:890, dom:'R', q:R`2\sin^2 x+\sin x-1< 0`, rel:'<',
+  o:x=>2*S(x)**2+S(x)-1,
+  fac:[f(R`2\sin x-1`,x=>2*S(x)-1), f(R`\sin x+1`,x=>S(x)+1)],
+  pts:['1/6','5/6','3/2'], ex:[],
+  steps:[
+   s(R`Con $t=\sin x$: $2t^2+t-1=0\Rightarrow t=\frac12,\ t=-1$. Quindi $(2\sin x-1)(\sin x+1)<0$.`),
+   s(R`$2\sin x-1>0\iff\sin x>\frac12$: $\frac{\pi}{6}<x<\frac56\pi$.`,1),
+   s(R`$\sin x+1\ge0$ sempre, nullo solo in $x=\frac32\pi$.`,2),
+   s(R`Prodotto $<0$: $-1<\sin x<\frac12$. L'arco va da $\frac56\pi$ a $\frac{\pi}{6}+2\pi$, ma senza $\frac32\pi$.`,2,true),
+   s(R`Partendo da $\frac56\pi-2\pi=-\frac76\pi$ si scrive come un unico intervallo.`)],
+  ans:R`-\frac76\pi+2k\pi<x<\frac{\pi}{6}+2k\pi\ \land\ x\ne\frac32\pi+2k\pi` },
+
+{ n:548, pg:890, dom:'R', q:R`\cos 2x-\sin x\le 0`, rel:'>=', orel:'<=',
+  o:x=>C(2*x)-S(x),
+  fac:[f(R`2\sin x-1`,x=>2*S(x)-1), f(R`\sin x+1`,x=>S(x)+1)],
+  pts:['1/6','5/6','3/2'], ex:[],
+  steps:[
+   s(R`Usiamo $\cos2x=1-2\sin^2x$: $\ 1-2\sin^2x-\sin x\le0$.`),
+   s(R`Cambiamo segno (il verso si inverte): $2\sin^2x+\sin x-1\ge0$, cioè $(2\sin x-1)(\sin x+1)\ge0$.`),
+   s(R`$2\sin x-1\ge0$ per $\frac{\pi}{6}\le x\le\frac56\pi$.`,1),
+   s(R`$\sin x+1\ge0$ sempre, nullo in $\frac32\pi$.`,2),
+   s(R`Prodotto $\ge0$: $\sin x\ge\frac12$ oppure $\sin x=-1$ (punto isolato).`,2,true)],
+  ans:R`\frac{\pi}{6}+2k\pi\le x\le\frac56\pi+2k\pi\ \lor\ x=\frac32\pi+2k\pi` },
+
+{ n:549, pg:890, dom:'R', q:R`\cos^2 x-2\cos x+1> 0`, rel:'>',
+  o:x=>C(x)**2-2*C(x)+1,
+  fac:[f(R`(\cos x-1)^2`,x=>(C(x)-1)**2)],
+  pts:['0'], ex:[],
+  steps:[
+   s(R`Il primo membro è un quadrato di binomio: $(\cos x-1)^2>0$.`),
+   s(R`Un quadrato è sempre $\ge0$ ed è nullo solo quando la base è nulla: $\cos x=1\iff x=2k\pi$.`,1),
+   s(R`Serve $>0$ stretto: va bene ovunque tranne dove il quadrato vale $0$.`,1,true)],
+  ans:R`x\ne 2k\pi` },
+
+{ n:550, pg:890, dom:'R', q:R`4\sin x\cos x+1\le 0`, rel:'<=',
+  o:x=>4*S(x)*C(x)+1,
+  fac:[f(R`2\sin 2x+1`,x=>2*S(2*x)+1)],
+  pts:['7/12','11/12','19/12','23/12'], ex:[],
+  steps:[
+   s(R`$4\sin x\cos x=2\cdot(2\sin x\cos x)=2\sin2x$, quindi $2\sin2x+1\le0\iff\sin2x\le-\frac12$.`),
+   s(R`Con $t=2x$: $\sin t\le-\frac12$ per $\frac76\pi+2k\pi\le t\le\frac{11}{6}\pi+2k\pi$.`),
+   s(R`Dividiamo tutto per 2 (anche il periodo!): $\frac{7}{12}\pi+k\pi\le x\le\frac{11}{12}\pi+k\pi$. Sulla circonferenza l'arco compare due volte.`,1),
+   s(R`Soluzione:`,1,true)],
+  ans:R`\frac{7}{12}\pi+k\pi\le x\le\frac{11}{12}\pi+k\pi` },
+
+{ n:551, pg:890, dom:'R', q:R`2-\cos x\le\sqrt2\sin\left(x-\frac{\pi}{4}\right)+\sin x`, rel:'>=', orel:'<=',
+  o:x=>2-C(x)-(Math.SQRT2*S(x-PI/4)+S(x)),
+  fac:[f(R`\sin x-1`,x=>S(x)-1)],
+  pts:['1/2'], ex:[],
+  steps:[
+   s(R`Formula di sottrazione: $\sin\!\left(x-\frac{\pi}{4}\right)=\frac{\sqrt2}{2}\sin x-\frac{\sqrt2}{2}\cos x$.`),
+   s(R`Moltiplicando per $\sqrt2$: $\sqrt2\sin\!\left(x-\frac{\pi}{4}\right)=\sin x-\cos x$. La disequazione diventa $2-\cos x\le2\sin x-\cos x$.`),
+   s(R`Semplifichiamo $-\cos x$: $2\le2\sin x\iff\sin x\ge1$, cioè $\sin x-1\ge0$.`,1),
+   s(R`Ma $\sin x\le1$ sempre: resta solo l'uguaglianza $\sin x=1$, un punto isolato.`,1,true)],
+  ans:R`x=\frac{\pi}{2}+2k\pi` },
+
+{ n:552, pg:890, dom:'R', q:R`1-3\cos^2 x-\sin x\cos x\ge 0`, rel:'>=',
+  o:x=>1-3*C(x)**2-S(x)*C(x),
+  fac:[f(R`\sin x-2\cos x`,x=>S(x)-2*C(x)), f(R`\sin x+\cos x`,x=>S(x)+C(x))],
+  pts:[{v:Math.atan(2),u:'arctan2'},'3/4',{v:Math.atan(2)+PI,u:'arctan2+π'},'7/4'], ex:[],
+  steps:[
+   s(R`Rendiamola omogenea con $1=\sin^2x+\cos^2x$: $\ \sin^2x-\sin x\cos x-2\cos^2x\ge0$.`),
+   s(R`Se $\cos x=0$ ($x=\frac{\pi}{2}+k\pi$) resta $\sin^2x=1\ge0$: vera, quindi sono soluzioni.`),
+   s(R`Se $\cos x\ne0$ dividiamo per $\cos^2x>0$: $\tan^2x-\tan x-2\ge0\iff(\tan x-2)(\tan x+1)\ge0$.`),
+   s(R`Che equivale a $(\sin x-2\cos x)(\sin x+\cos x)\ge0$. Il 1° fattore è $\ge0$ per $\arctan2\le x\le\arctan2+\pi$.`,1),
+   s(R`$\sin x+\cos x\ge0$ per $-\frac{\pi}{4}\le x\le\frac34\pi$.`,2),
+   s(R`Prodotto $\ge0$: $\tan x\ge2$, $\tan x\le-1$ e il punto $\frac{\pi}{2}$, che li unisce in un solo arco.`,2,true)],
+  ans:R`\arctan2+k\pi\le x\le\frac34\pi+k\pi` },
+
+{ n:553, pg:890, dom:'R', q:R`1+2\sin\left(x+\frac{\pi}{6}\right)-2\cos x\ge 0`, rel:'>=',
+  o:x=>1+2*S(x+PI/6)-2*C(x),
+  fac:[f(R`2\sin\!\left(x-\frac{\pi}{6}\right)+1`,x=>2*S(x-PI/6)+1)],
+  pts:['0','4/3'], ex:[],
+  steps:[
+   s(R`Addizione: $2\sin\!\left(x+\frac{\pi}{6}\right)=2\!\left(\frac{\sqrt3}{2}\sin x+\frac12\cos x\right)=\sqrt3\sin x+\cos x$.`),
+   s(R`Sostituiamo: $1+\sqrt3\sin x+\cos x-2\cos x\ge0\iff\sqrt3\sin x-\cos x\ge-1$.`),
+   s(R`È lineare: usiamo l'angolo aggiunto. $\sqrt3\sin x-\cos x=2\!\left(\frac{\sqrt3}{2}\sin x-\frac12\cos x\right)=2\sin\!\left(x-\frac{\pi}{6}\right)$.`),
+   s(R`Quindi $\sin\!\left(x-\frac{\pi}{6}\right)\ge-\frac12$. Con $y=x-\frac{\pi}{6}$: $-\frac{\pi}{6}\le y\le\frac76\pi$.`,1),
+   s(R`Aggiungiamo $\frac{\pi}{6}$: $0\le x\le\frac43\pi$.`,1,true)],
+  ans:R`2k\pi\le x\le\frac43\pi+2k\pi` },
+
+{ n:554, pg:890, dom:'R', q:R`3\tan^2 x-(\sqrt3-3)\tan x-\sqrt3\ge 0`, rel:'>=',
+  o:x=>3*T(x)**2-(Math.sqrt(3)-3)*T(x)-Math.sqrt(3),
+  fac:[f(R`3\tan x-\sqrt3`,x=>3*T(x)-Math.sqrt(3)), f(R`\tan x+1`,x=>T(x)+1)],
+  pts:['1/6','1/2','3/4','7/6','3/2','7/4'], ex:['1/2','3/2'],
+  steps:[
+   s(R`C.E.: $x\ne\frac{\pi}{2}+k\pi$. Poniamo $t=\tan x$: $3t^2+(3-\sqrt3)t-\sqrt3\ge0$.`),
+   s(R`$\Delta=(3-\sqrt3)^2+12\sqrt3=12+6\sqrt3=(3+\sqrt3)^2$, quindi $t=\frac{-(3-\sqrt3)\pm(3+\sqrt3)}{6}$: $t=\frac{\sqrt3}{3},\ t=-1$.`),
+   s(R`Scomponiamo: $(3\tan x-\sqrt3)(\tan x+1)\ge0$. Il 1° fattore è $\ge0$ per $\tan x\ge\frac{\sqrt3}{3}$: $\frac{\pi}{6}\le x<\frac{\pi}{2}$ (e $+\pi$).`,1),
+   s(R`$\tan x+1\ge0$ per $\tan x\ge-1$: fuori da $\frac{\pi}{2}<x<\frac34\pi$ (e $+\pi$).`,2),
+   s(R`Prodotto $\ge0$: $\tan x\le-1\ \lor\ \tan x\ge\frac{\sqrt3}{3}$, escluso $\frac{\pi}{2}$.`,2,true)],
+  ans:R`\frac{\pi}{6}+k\pi\le x\le\frac34\pi+k\pi\ \land\ x\ne\frac{\pi}{2}+k\pi` },
+
+/* ===================== PAG. 892 — in [0;2π] ===================== */
+{ n:562, pg:892, dom:'I', q:R`\frac{\cos^2 x}{2\sin x}\ge 0`, rel:'>=',
+  o:x=>C(x)**2/(2*S(x)),
+  fac:[f(R`N=\cos^2x`,x=>C(x)**2), f(R`D=2\sin x`,x=>2*S(x),1)],
+  pts:['0','1/2','1','3/2'], ex:['0','1'],
+  steps:[
+   s(R`Fratta: studiamo separatamente N e D. C.E.: $\sin x\ne0\Rightarrow x\ne0,\pi,2\pi$.`),
+   s(R`N: $\cos^2x\ge0$ sempre; è nullo per $x=\frac{\pi}{2},\ \frac32\pi$.`,1),
+   s(R`D: $2\sin x>0$ per $0<x<\pi$.`,2),
+   s(R`Regola dei segni: quoziente $\ge0$ dove N e D sono concordi, più gli zeri di N che non annullano D.`,2,true),
+   s(R`Il punto $\frac32\pi$ è isolato: lì il quoziente vale $0$.`)],
+  ans:R`0<x<\pi\ \lor\ x=\frac32\pi` },
+
+{ n:563, pg:892, dom:'I', q:R`\tan x\sin x\le 0`, rel:'<=',
+  o:x=>T(x)*S(x),
+  fac:[f(R`\tan x`,T), f(R`\sin x`,S)],
+  pts:['0','1/2','1','3/2'], ex:['1/2','3/2'],
+  steps:[
+   s(R`C.E.: $x\ne\frac{\pi}{2},\ \frac32\pi$.`),
+   s(R`$\tan x\ge0$ per $0\le x<\frac{\pi}{2}$, $\pi\le x<\frac32\pi$.`,1),
+   s(R`$\sin x\ge0$ per $0\le x\le\pi$.`,2),
+   s(R`Prodotto $\le0$: dove i segni sono discordi più gli zeri ($x=0,\pi,2\pi$).`,2,true),
+   s(R`(Nota: $\tan x\sin x=\frac{\sin^2x}{\cos x}$, quindi basta $\cos x<0$ oppure $\sin x=0$.)`)],
+  ans:R`x=0\ \lor\ \frac{\pi}{2}<x<\frac32\pi\ \lor\ x=2\pi` },
+
+{ n:564, pg:892, dom:'I', q:R`\sin x(\tan x-1)< 0`, rel:'<',
+  o:x=>S(x)*(T(x)-1),
+  fac:[f(R`\sin x`,S), f(R`\tan x-1`,x=>T(x)-1)],
+  pts:['0','1/4','1/2','1','5/4','3/2'], ex:['1/2','3/2'],
+  steps:[
+   s(R`C.E.: $x\ne\frac{\pi}{2},\ \frac32\pi$.`),
+   s(R`$\sin x>0$ per $0<x<\pi$.`,1),
+   s(R`$\tan x-1>0\iff\tan x>1$: $\frac{\pi}{4}<x<\frac{\pi}{2}$, $\frac54\pi<x<\frac32\pi$.`,2),
+   s(R`Prodotto $<0$: segni discordi, zeri esclusi.`,2,true)],
+  ans:R`0<x<\frac{\pi}{4}\ \lor\ \frac{\pi}{2}<x<\pi\ \lor\ \frac54\pi<x<\frac32\pi` },
+
+{ n:565, pg:892, dom:'I', q:R`\frac{2\sin x+1}{\cot x-1}> 0`, rel:'>',
+  o:x=>(2*S(x)+1)/(cot(x)-1),
+  fac:[f(R`N=2\sin x+1`,x=>2*S(x)+1), f(R`D=\cot x-1`,x=>cot(x)-1,1)],
+  pts:['0','1/4','1','7/6','5/4','11/6'], ex:['0','1/4','1','5/4'],
+  steps:[
+   s(R`C.E.: $\cot x$ esiste se $x\ne0,\pi,2\pi$; inoltre $D\ne0$: $\cot x\ne1\Rightarrow x\ne\frac{\pi}{4},\frac54\pi$.`),
+   s(R`N: $2\sin x+1>0\iff\sin x>-\frac12$: $0\le x<\frac76\pi\ \lor\ \frac{11}{6}\pi<x\le2\pi$.`,1),
+   s(R`D: $\cot x>1$: $0<x<\frac{\pi}{4}\ \lor\ \pi<x<\frac54\pi$.`,2),
+   s(R`Quoziente $>0$: segni concordi.`,2,true)],
+  ans:R`0<x<\frac{\pi}{4}\ \lor\ \pi<x<\frac76\pi\ \lor\ \frac54\pi<x<\frac{11}{6}\pi` },
+
+{ n:566, pg:892, dom:'I', q:R`\sin x>\sin 2x`, rel:'>',
+  o:x=>S(x)-S(2*x),
+  fac:[f(R`\sin x`,S), f(R`1-2\cos x`,x=>1-2*C(x))],
+  pts:['0','1/3','1','5/3'], ex:[],
+  steps:[
+   s(R`Duplicazione: $\sin x-2\sin x\cos x>0$.`),
+   s(R`Raccogliamo: $\sin x\,(1-2\cos x)>0$. $\ \sin x>0$ per $0<x<\pi$.`,1),
+   s(R`$1-2\cos x>0\iff\cos x<\frac12$: $\frac{\pi}{3}<x<\frac53\pi$.`,2),
+   s(R`Prodotto $>0$: segni concordi.`,2,true)],
+  ans:R`\frac{\pi}{3}<x<\pi\ \lor\ \frac53\pi<x<2\pi` },
+
+{ n:567, pg:892, dom:'I', q:R`\frac{\cos x}{\sqrt3-2\sin x}< 0`, rel:'<',
+  o:x=>C(x)/(Math.sqrt(3)-2*S(x)),
+  fac:[f(R`N=\cos x`,C), f(R`D=\sqrt3-2\sin x`,x=>Math.sqrt(3)-2*S(x),1)],
+  pts:['0','1/3','1/2','2/3','3/2'], ex:['1/3','2/3'],
+  steps:[
+   s(R`C.E.: $\sin x\ne\frac{\sqrt3}{2}\Rightarrow x\ne\frac{\pi}{3},\frac23\pi$.`),
+   s(R`N: $\cos x>0$ per $0\le x<\frac{\pi}{2}\ \lor\ \frac32\pi<x\le2\pi$.`,1),
+   s(R`D: $\sqrt3-2\sin x>0\iff\sin x<\frac{\sqrt3}{2}$: tutto tranne $\frac{\pi}{3}\le x\le\frac23\pi$.`,2),
+   s(R`Quoziente $<0$: segni discordi.`,2,true)],
+  ans:R`\frac{\pi}{3}<x<\frac{\pi}{2}\ \lor\ \frac23\pi<x<\frac32\pi` },
+
+{ n:568, pg:892, dom:'I', q:R`\frac{2\sin^2 x-1}{\cos x}\le 0`, rel:'<=',
+  o:x=>(2*S(x)**2-1)/C(x),
+  fac:[f(R`N=2\sin^2x-1`,x=>2*S(x)**2-1), f(R`D=\cos x`,C,1)],
+  pts:['0','1/4','1/2','3/4','5/4','3/2','7/4'], ex:['1/2','3/2'],
+  steps:[
+   s(R`C.E.: $\cos x\ne0\Rightarrow x\ne\frac{\pi}{2},\frac32\pi$.`),
+   s(R`N: $2\sin^2x-1\ge0\iff|\sin x|\ge\frac{\sqrt2}{2}$: $\frac{\pi}{4}\le x\le\frac34\pi\ \lor\ \frac54\pi\le x\le\frac74\pi$.`,1),
+   s(R`D: $\cos x>0$ per $0\le x<\frac{\pi}{2}\ \lor\ \frac32\pi<x\le2\pi$.`,2),
+   s(R`Quoziente $\le0$: segni discordi più gli zeri di N.`,2,true)],
+  ans:R`0\le x\le\frac{\pi}{4}\ \lor\ \frac{\pi}{2}<x\le\frac34\pi\ \lor\ \frac54\pi\le x<\frac32\pi\ \lor\ \frac74\pi\le x\le2\pi` },
+
+{ n:569, pg:892, dom:'I', q:R`\frac{2\sin x\cos x-\sin x}{\tan x+1}\le 0`, rel:'<=',
+  o:x=>(2*S(x)*C(x)-S(x))/(T(x)+1),
+  fac:[f(R`\sin x`,S), f(R`2\cos x-1`,x=>2*C(x)-1), f(R`D=\tan x+1`,x=>T(x)+1,1)],
+  pts:['0','1/3','1/2','3/4','1','3/2','5/3','7/4'], ex:['1/2','3/4','3/2','7/4'],
+  steps:[
+   s(R`C.E.: $x\ne\frac{\pi}{2},\frac32\pi$ (tangente) e $\tan x\ne-1\Rightarrow x\ne\frac34\pi,\frac74\pi$.`),
+   s(R`Raccogliamo al numeratore: $\frac{\sin x\,(2\cos x-1)}{\tan x+1}\le0$. Tre fattori: $\sin x\ge0$ per $0\le x\le\pi$.`,1),
+   s(R`$2\cos x-1\ge0\iff\cos x\ge\frac12$: $0\le x\le\frac{\pi}{3}\ \lor\ \frac53\pi\le x\le2\pi$.`,2),
+   s(R`D: $\tan x>-1$: $0\le x<\frac{\pi}{2}$, $\frac34\pi<x<\frac32\pi$, $\frac74\pi<x\le2\pi$.`,3),
+   s(R`Regola dei segni sui tre fattori: teniamo $\le0$.`,3,true)],
+  ans:R`x=0\ \lor\ \frac{\pi}{3}\le x<\frac{\pi}{2}\ \lor\ \frac34\pi<x\le\pi\ \lor\ \frac32\pi<x\le\frac53\pi\ \lor\ \frac74\pi<x\le2\pi` },
+
+{ n:570, pg:892, dom:'I', q:R`\sin x(2\cos x+1)(\tan x-1)\ge 0`, rel:'>=',
+  o:x=>S(x)*(2*C(x)+1)*(T(x)-1),
+  fac:[f(R`\sin x`,S), f(R`2\cos x+1`,x=>2*C(x)+1), f(R`\tan x-1`,x=>T(x)-1)],
+  pts:['0','1/4','1/2','2/3','1','5/4','4/3','3/2'], ex:['1/2','3/2'],
+  steps:[
+   s(R`C.E.: $x\ne\frac{\pi}{2},\frac32\pi$. Tre fattori: tre circonferenze.`),
+   s(R`$\sin x\ge0$ per $0\le x\le\pi$.`,1),
+   s(R`$2\cos x+1\ge0\iff\cos x\ge-\frac12$: $0\le x\le\frac23\pi\ \lor\ \frac43\pi\le x\le2\pi$.`,2),
+   s(R`$\tan x-1\ge0\iff\tan x\ge1$: $\frac{\pi}{4}\le x<\frac{\pi}{2}\ \lor\ \frac54\pi\le x<\frac32\pi$.`,3),
+   s(R`Prodotto $\ge0$: numero pari di fattori negativi, più tutti gli zeri.`,3,true)],
+  ans:R`x=0\ \lor\ \frac{\pi}{4}\le x<\frac{\pi}{2}\ \lor\ \frac23\pi\le x\le\pi\ \lor\ \frac54\pi\le x\le\frac43\pi\ \lor\ \frac32\pi<x\le2\pi` },
+
+{ n:571, pg:892, dom:'I', q:R`\sin x(\tan^2 x-1)\le 0`, rel:'<=',
+  o:x=>S(x)*(T(x)**2-1),
+  fac:[f(R`\sin x`,S), f(R`\tan^2x-1`,x=>T(x)**2-1)],
+  pts:['0','1/4','1/2','3/4','1','5/4','3/2','7/4'], ex:['1/2','3/2'],
+  steps:[
+   s(R`C.E.: $x\ne\frac{\pi}{2},\frac32\pi$.`),
+   s(R`$\sin x\ge0$ per $0\le x\le\pi$.`,1),
+   s(R`$\tan^2x-1\ge0\iff|\tan x|\ge1$: $\frac{\pi}{4}\le x\le\frac34\pi$ e $\frac54\pi\le x\le\frac74\pi$ (senza $\frac{\pi}{2},\frac32\pi$).`,2),
+   s(R`Prodotto $\le0$: segni discordi più gli zeri. Attenzione: anche $x=2\pi$ annulla $\sin x$!`,2,true)],
+  ans:R`0\le x\le\frac{\pi}{4}\ \lor\ \frac34\pi\le x\le\pi\ \lor\ \left(\frac54\pi\le x\le\frac74\pi\ \land\ x\ne\frac32\pi\right)\ \lor\ x=2\pi`,
+  note:'Il libro dimentica x = 2π: lì sin x = 0, quindi il prodotto vale 0 ed è soluzione (2π appartiene a [0; 2π]).' },
+
+{ n:572, pg:892, dom:'I', q:R`\frac{2\sin^2 x-\sin x}{\cos^2 x}\ge 0`, rel:'>=',
+  o:x=>(2*S(x)**2-S(x))/C(x)**2,
+  fac:[f(R`\sin x`,S), f(R`2\sin x-1`,x=>2*S(x)-1), f(R`D=\cos^2x`,x=>C(x)**2,1)],
+  pts:['0','1/6','1/2','5/6','1','3/2'], ex:['1/2','3/2'],
+  steps:[
+   s(R`C.E.: $\cos x\ne0\Rightarrow x\ne\frac{\pi}{2},\frac32\pi$. Raccogliamo: $\frac{\sin x\,(2\sin x-1)}{\cos^2x}\ge0$.`),
+   s(R`$\sin x\ge0$ per $0\le x\le\pi$.`,1),
+   s(R`$2\sin x-1\ge0\iff\sin x\ge\frac12$: $\frac{\pi}{6}\le x\le\frac56\pi$.`,2),
+   s(R`D $=\cos^2x>0$ sempre nel dominio: non cambia il segno.`,3),
+   s(R`Quoziente $\ge0$: $\sin x\le0$ oppure $\sin x\ge\frac12$. Attenzione a $x=0$!`,3,true)],
+  ans:R`x=0\ \lor\ \left(\frac{\pi}{6}\le x\le\frac56\pi\ \land\ x\ne\frac{\pi}{2}\right)\ \lor\ \left(\pi\le x\le2\pi\ \land\ x\ne\frac32\pi\right)`,
+  note:'Il libro dimentica x = 0: lì il numeratore vale 0 e il denominatore 1, quindi il quoziente è 0 ≥ 0.' },
+
+{ n:573, pg:892, dom:'I', q:R`\frac{2\sin x\cos x}{\sin x-\cos x}\ge 0`, rel:'>=',
+  o:x=>2*S(x)*C(x)/(S(x)-C(x)),
+  fac:[f(R`N=\sin 2x`,x=>S(2*x)), f(R`D=\sin x-\cos x`,x=>S(x)-C(x),1)],
+  pts:['0','1/4','1/2','1','5/4','3/2'], ex:['1/4','5/4'],
+  steps:[
+   s(R`C.E.: $\sin x\ne\cos x\Rightarrow x\ne\frac{\pi}{4},\frac54\pi$.`),
+   s(R`N: $2\sin x\cos x=\sin2x\ge0$ per $0\le x\le\frac{\pi}{2}\ \lor\ \pi\le x\le\frac32\pi$ (e $x=2\pi$).`,1),
+   s(R`D: $\sin x-\cos x=\sqrt2\sin\!\left(x-\frac{\pi}{4}\right)>0$ per $\frac{\pi}{4}<x<\frac54\pi$.`,2),
+   s(R`Quoziente $\ge0$: segni concordi più gli zeri di N.`,2,true)],
+  ans:R`x=0\ \lor\ \frac{\pi}{4}<x\le\frac{\pi}{2}\ \lor\ \pi\le x<\frac54\pi\ \lor\ \frac32\pi\le x\le2\pi` },
+
+/* ===================== PAG. 893 — in R ===================== */
+{ n:574, pg:893, dom:'R', q:R`\frac{\cos x}{\sin x}\ge 0`, rel:'>=',
+  o:x=>C(x)/S(x),
+  fac:[f(R`N=\cos x`,C), f(R`D=\sin x`,S,1)],
+  pts:['0','1/2','1','3/2'], ex:['0','1'],
+  steps:[
+   s(R`C.E.: $\sin x\ne0\Rightarrow x\ne k\pi$.`),
+   s(R`N: $\cos x\ge0$ per $-\frac{\pi}{2}\le x\le\frac{\pi}{2}$.`,1),
+   s(R`D: $\sin x>0$ per $0<x<\pi$.`,2),
+   s(R`Quoziente $\ge0$ (è $\cot x\ge0$): primo e terzo quadrante, periodo $\pi$.`,2,true)],
+  ans:R`k\pi<x\le\frac{\pi}{2}+k\pi` },
+
+{ n:575, pg:893, dom:'R', q:R`\frac{2\sin x-\sqrt2}{\cos x}< 0`, rel:'<',
+  o:x=>(2*S(x)-Math.SQRT2)/C(x),
+  fac:[f(R`N=2\sin x-\sqrt2`,x=>2*S(x)-Math.SQRT2), f(R`D=\cos x`,C,1)],
+  pts:['1/4','1/2','3/4','3/2'], ex:['1/2','3/2'],
+  steps:[
+   s(R`C.E.: $x\ne\frac{\pi}{2}+k\pi$.`),
+   s(R`N: $2\sin x-\sqrt2>0\iff\sin x>\frac{\sqrt2}{2}$: $\frac{\pi}{4}<x<\frac34\pi$.`,1),
+   s(R`D: $\cos x>0$ per $-\frac{\pi}{2}<x<\frac{\pi}{2}$.`,2),
+   s(R`Quoziente $<0$: segni discordi.`,2,true)],
+  ans:R`-\frac{\pi}{2}+2k\pi<x<\frac{\pi}{4}+2k\pi\ \lor\ \frac{\pi}{2}+2k\pi<x<\frac34\pi+2k\pi` },
+
+{ n:576, pg:893, dom:'R', q:R`\tan x(1-\sin x)\le 0`, rel:'<=',
+  o:x=>T(x)*(1-S(x)),
+  fac:[f(R`\tan x`,T), f(R`1-\sin x`,x=>1-S(x))],
+  pts:['0','1/2','1','3/2'], ex:['1/2','3/2'],
+  steps:[
+   s(R`C.E.: $x\ne\frac{\pi}{2}+k\pi$.`),
+   s(R`$\tan x\ge0$ nel 1° e 3° quadrante.`,1),
+   s(R`$1-\sin x\ge0$ sempre; si annulla solo in $\frac{\pi}{2}$, che però è fuori dal dominio.`,2),
+   s(R`Quindi basta $\tan x\le0$: 2° e 4° quadrante.`,2,true)],
+  ans:R`\frac{\pi}{2}+k\pi<x\le\pi+k\pi` },
+
+{ n:577, pg:893, dom:'R', q:R`(1-2\sin x)(2\cos x+\sqrt3)\le 0`, rel:'<=',
+  o:x=>(1-2*S(x))*(2*C(x)+Math.sqrt(3)),
+  fac:[f(R`1-2\sin x`,x=>1-2*S(x)), f(R`2\cos x+\sqrt3`,x=>2*C(x)+Math.sqrt(3))],
+  pts:['1/6','5/6','7/6'], ex:[],
+  steps:[
+   s(R`$1-2\sin x\ge0\iff\sin x\le\frac12$: tutto tranne $\frac{\pi}{6}<x<\frac56\pi$.`,1),
+   s(R`$2\cos x+\sqrt3\ge0\iff\cos x\ge-\frac{\sqrt3}{2}$: tutto tranne $\frac56\pi<x<\frac76\pi$.`,2),
+   s(R`Prodotto $\le0$: segni discordi più gli zeri. I due archi si saldano in $\frac56\pi$.`,2,true)],
+  ans:R`\frac{\pi}{6}+2k\pi\le x\le\frac76\pi+2k\pi` },
+
+{ n:578, pg:893, dom:'R', q:R`\frac{3\cos x}{\sqrt2-2\sin x}\ge 0`, rel:'>=',
+  o:x=>3*C(x)/(Math.SQRT2-2*S(x)),
+  fac:[f(R`N=3\cos x`,x=>3*C(x)), f(R`D=\sqrt2-2\sin x`,x=>Math.SQRT2-2*S(x),1)],
+  pts:['1/4','1/2','3/4','3/2'], ex:['1/4','3/4'],
+  steps:[
+   s(R`C.E.: $\sin x\ne\frac{\sqrt2}{2}\Rightarrow x\ne\frac{\pi}{4},\frac34\pi$ (+$2k\pi$).`),
+   s(R`N: $\cos x\ge0$ per $-\frac{\pi}{2}\le x\le\frac{\pi}{2}$.`,1),
+   s(R`D: $\sin x<\frac{\sqrt2}{2}$: tutto tranne $\frac{\pi}{4}\le x\le\frac34\pi$.`,2),
+   s(R`Quoziente $\ge0$: concordi più gli zeri di N ($\pm\frac{\pi}{2}$).`,2,true)],
+  ans:R`-\frac{\pi}{2}+2k\pi\le x<\frac{\pi}{4}+2k\pi\ \lor\ \frac{\pi}{2}+2k\pi\le x<\frac34\pi+2k\pi` },
+
+{ n:579, pg:893, dom:'R', q:R`(3\tan^2 x-1)(\sin x+1)\ge 0`, rel:'>=',
+  o:x=>(3*T(x)**2-1)*(S(x)+1),
+  fac:[f(R`3\tan^2x-1`,x=>3*T(x)**2-1), f(R`\sin x+1`,x=>S(x)+1)],
+  pts:['1/6','1/2','5/6','7/6','3/2','11/6'], ex:['1/2','3/2'],
+  steps:[
+   s(R`C.E.: $x\ne\frac{\pi}{2}+k\pi$.`),
+   s(R`$3\tan^2x-1\ge0\iff|\tan x|\ge\frac{\sqrt3}{3}$: $\frac{\pi}{6}\le x\le\frac56\pi$ (senza $\frac{\pi}{2}$), e $+\pi$.`,1),
+   s(R`$\sin x+1\ge0$ sempre; vale $0$ solo in $\frac32\pi$, che è fuori dal dominio.`,2),
+   s(R`Quindi conta solo il 1° fattore.`,2,true)],
+  ans:R`\frac{\pi}{6}+k\pi\le x\le\frac56\pi+k\pi\ \land\ x\ne\frac{\pi}{2}+k\pi` },
+
+{ n:580, pg:893, dom:'R', q:R`(2\cos x-1)(\cos^2 x-1)\le 0`, rel:'<=',
+  o:x=>(2*C(x)-1)*(C(x)**2-1),
+  fac:[f(R`2\cos x-1`,x=>2*C(x)-1), f(R`\cos^2x-1`,x=>C(x)**2-1)],
+  pts:['0','1/3','1','5/3'], ex:[],
+  steps:[
+   s(R`$2\cos x-1\ge0\iff\cos x\ge\frac12$: $-\frac{\pi}{3}\le x\le\frac{\pi}{3}$.`,1),
+   s(R`$\cos^2x-1=-\sin^2x\le0$ sempre; nullo per $x=k\pi$.`,2),
+   s(R`Prodotto $\le0$: dove $2\cos x-1\ge0$, più il punto isolato $x=\pi$.`,2,true)],
+  ans:R`-\frac{\pi}{3}+2k\pi\le x\le\frac{\pi}{3}+2k\pi\ \lor\ x=\pi+2k\pi` },
+
+{ n:581, pg:893, dom:'R', q:R`\frac{2\cos x-\sqrt3}{\cos x+1}\ge 0`, rel:'>=',
+  o:x=>(2*C(x)-Math.sqrt(3))/(C(x)+1),
+  fac:[f(R`N=2\cos x-\sqrt3`,x=>2*C(x)-Math.sqrt(3)), f(R`D=\cos x+1`,x=>C(x)+1,1)],
+  pts:['1/6','1','11/6'], ex:['1'],
+  steps:[
+   s(R`C.E.: $\cos x\ne-1\Rightarrow x\ne\pi+2k\pi$.`),
+   s(R`N: $\cos x\ge\frac{\sqrt3}{2}$ per $-\frac{\pi}{6}\le x\le\frac{\pi}{6}$.`,1),
+   s(R`D: $\cos x+1>0$ in tutto il dominio.`,2),
+   s(R`Conta solo il numeratore.`,2,true)],
+  ans:R`-\frac{\pi}{6}+2k\pi\le x\le\frac{\pi}{6}+2k\pi` },
+
+{ n:582, pg:893, dom:'R', q:R`\frac{2\sin x-\sqrt3}{\tan x-\sqrt3}\le 0`, rel:'<=',
+  o:x=>(2*S(x)-Math.sqrt(3))/(T(x)-Math.sqrt(3)),
+  fac:[f(R`N=2\sin x-\sqrt3`,x=>2*S(x)-Math.sqrt(3)), f(R`D=\tan x-\sqrt3`,x=>T(x)-Math.sqrt(3),1)],
+  pts:['1/3','1/2','2/3','4/3','3/2'], ex:['1/3','1/2','4/3','3/2'],
+  steps:[
+   s(R`C.E.: $x\ne\frac{\pi}{2}+k\pi$ e $\tan x\ne\sqrt3\Rightarrow x\ne\frac{\pi}{3}+k\pi$.`),
+   s(R`N: $\sin x\ge\frac{\sqrt3}{2}$ per $\frac{\pi}{3}\le x\le\frac23\pi$.`,1),
+   s(R`D: $\tan x>\sqrt3$ per $\frac{\pi}{3}<x<\frac{\pi}{2}$ e $\frac43\pi<x<\frac32\pi$.`,2),
+   s(R`Quoziente $\le0$: discordi più gli zeri di N ($\frac{\pi}{3}$ resta escluso per la C.E.).`,2,true)],
+  ans:R`\frac{\pi}{2}+2k\pi<x\le\frac23\pi+2k\pi\ \lor\ \frac43\pi+2k\pi<x<\frac32\pi+2k\pi` },
+
+{ n:583, pg:893, dom:'R', q:R`\frac{3\tan x-\sqrt3}{\cos x}> 0`, rel:'>',
+  o:x=>(3*T(x)-Math.sqrt(3))/C(x),
+  fac:[f(R`N=3\tan x-\sqrt3`,x=>3*T(x)-Math.sqrt(3)), f(R`D=\cos x`,C,1)],
+  pts:['1/6','1/2','7/6','3/2'], ex:['1/2','3/2'],
+  steps:[
+   s(R`C.E.: $x\ne\frac{\pi}{2}+k\pi$.`),
+   s(R`N: $\tan x>\frac{\sqrt3}{3}$ per $\frac{\pi}{6}<x<\frac{\pi}{2}$ e $\frac76\pi<x<\frac32\pi$.`,1),
+   s(R`D: $\cos x>0$ per $-\frac{\pi}{2}<x<\frac{\pi}{2}$.`,2),
+   s(R`Quoziente $>0$: concordi. L'arco passa per $\frac{\pi}{2}$, che va tolto.`,2,true)],
+  ans:R`\frac{\pi}{6}+2k\pi<x<\frac76\pi+2k\pi\ \land\ x\ne\frac{\pi}{2}+2k\pi` },
+
+{ n:584, pg:893, dom:'R', q:R`\sin x\cos x(2+\sin x)< 0`, rel:'<',
+  o:x=>S(x)*C(x)*(2+S(x)),
+  fac:[f(R`\sin x`,S), f(R`\cos x`,C), f(R`2+\sin x`,x=>2+S(x))],
+  pts:['0','1/2','1','3/2'], ex:[],
+  steps:[
+   s(R`$\sin x>0$ per $0<x<\pi$.`,1),
+   s(R`$\cos x>0$ per $-\frac{\pi}{2}<x<\frac{\pi}{2}$.`,2),
+   s(R`$2+\sin x\ge1>0$ sempre.`,3),
+   s(R`Prodotto $<0$: $\sin x$ e $\cos x$ discordi, cioè 2° e 4° quadrante.`,3,true)],
+  ans:R`\frac{\pi}{2}+k\pi<x<\pi+k\pi` },
+
+{ n:585, pg:893, dom:'R', q:R`2\cos x-\sin 2x\le 0`, rel:'<=',
+  o:x=>2*C(x)-S(2*x),
+  fac:[f(R`2\cos x`,x=>2*C(x)), f(R`1-\sin x`,x=>1-S(x))],
+  pts:['1/2','3/2'], ex:[],
+  steps:[
+   s(R`Duplicazione: $2\cos x-2\sin x\cos x\le0\iff2\cos x\,(1-\sin x)\le0$.`),
+   s(R`$2\cos x\ge0$ per $-\frac{\pi}{2}\le x\le\frac{\pi}{2}$.`,1),
+   s(R`$1-\sin x\ge0$ sempre, nullo in $\frac{\pi}{2}$.`,2),
+   s(R`Prodotto $\le0$: $\cos x\le0$ (in $\frac{\pi}{2}$ si annullano entrambi).`,2,true)],
+  ans:R`\frac{\pi}{2}+2k\pi\le x\le\frac32\pi+2k\pi` },
+
+{ n:586, pg:893, dom:'R', q:R`(\tan^2 x-3)(2\cos x-1)\le 0`, rel:'<=',
+  o:x=>(T(x)**2-3)*(2*C(x)-1),
+  fac:[f(R`\tan^2x-3`,x=>T(x)**2-3), f(R`2\cos x-1`,x=>2*C(x)-1)],
+  pts:['1/3','1/2','2/3','4/3','3/2','5/3'], ex:['1/2','3/2'],
+  steps:[
+   s(R`C.E.: $x\ne\frac{\pi}{2}+k\pi$.`),
+   s(R`$\tan^2x-3\ge0\iff|\tan x|\ge\sqrt3$: $\frac{\pi}{3}\le x\le\frac23\pi$ e $\frac43\pi\le x\le\frac53\pi$ (senza $\frac{\pi}{2},\frac32\pi$).`,1),
+   s(R`$2\cos x-1\ge0$ per $-\frac{\pi}{3}\le x\le\frac{\pi}{3}$.`,2),
+   s(R`Prodotto $\le0$: discordi più gli zeri. Viene un unico arco da $-\frac23\pi$ a $\frac23\pi$, senza $\pm\frac{\pi}{2}$.`,2,true)],
+  ans:R`-\frac23\pi+2k\pi\le x\le\frac23\pi+2k\pi\ \land\ x\ne\frac{\pi}{2}+k\pi` },
+
+{ n:587, pg:893, dom:'R', q:R`(\tan x+\sqrt3)(2\cos^2 x-1)\le 0`, rel:'<=',
+  o:x=>(T(x)+Math.sqrt(3))*(2*C(x)**2-1),
+  fac:[f(R`\tan x+\sqrt3`,x=>T(x)+Math.sqrt(3)), f(R`2\cos^2x-1`,x=>2*C(x)**2-1)],
+  pts:['1/4','1/2','2/3','3/4','5/4','3/2','5/3','7/4'], ex:['1/2','3/2'],
+  steps:[
+   s(R`C.E.: $x\ne\frac{\pi}{2}+k\pi$. Notiamo $2\cos^2x-1=\cos2x$.`),
+   s(R`$\tan x+\sqrt3\ge0\iff\tan x\ge-\sqrt3$: fuori da $\frac{\pi}{2}<x<\frac23\pi$ (e $+\pi$).`,1),
+   s(R`$\cos2x\ge0\iff|\cos x|\ge\frac{\sqrt2}{2}$: $-\frac{\pi}{4}\le x\le\frac{\pi}{4}$ e $\frac34\pi\le x\le\frac54\pi$.`,2),
+   s(R`Prodotto $\le0$: discordi più gli zeri. Tutto si ripete ogni $\pi$.`,2,true)],
+  ans:R`\frac{\pi}{4}+k\pi\le x<\frac{\pi}{2}+k\pi\ \lor\ \frac23\pi+k\pi\le x\le\frac34\pi+k\pi` },
+
+{ n:588, pg:893, dom:'R', q:R`\frac{\sqrt3\sin x-\cos x}{1-\sin^2 x}\ge 0`, rel:'>=',
+  o:x=>(Math.sqrt(3)*S(x)-C(x))/(1-S(x)**2),
+  fac:[f(R`N=\sqrt3\sin x-\cos x`,x=>Math.sqrt(3)*S(x)-C(x)), f(R`D=\cos^2x`,x=>C(x)**2,1)],
+  pts:['1/6','1/2','7/6','3/2'], ex:['1/2','3/2'],
+  steps:[
+   s(R`$1-\sin^2x=\cos^2x$. C.E.: $x\ne\frac{\pi}{2}+k\pi$; nel dominio $D>0$.`),
+   s(R`Angolo aggiunto: $\sqrt3\sin x-\cos x=2\sin\!\left(x-\frac{\pi}{6}\right)\ge0$ per $\frac{\pi}{6}\le x\le\frac76\pi$.`,1),
+   s(R`D sempre positivo nel dominio.`,2),
+   s(R`Resta l'arco di N, senza $\frac{\pi}{2}$.`,2,true)],
+  ans:R`\frac{\pi}{6}+2k\pi\le x\le\frac76\pi+2k\pi\ \land\ x\ne\frac{\pi}{2}+2k\pi` },
+
+{ n:589, pg:893, dom:'R', q:R`\frac{\cos^2 x-\sin^2 x}{\sqrt3\tan x+1}\le 0`, rel:'<=',
+  o:x=>(C(x)**2-S(x)**2)/(Math.sqrt(3)*T(x)+1),
+  fac:[f(R`N=\cos2x`,x=>C(2*x)), f(R`D=\sqrt3\tan x+1`,x=>Math.sqrt(3)*T(x)+1,1)],
+  pts:['1/4','1/2','3/4','5/6','5/4','3/2','7/4','11/6'], ex:['1/2','5/6','3/2','11/6'],
+  steps:[
+   s(R`C.E.: $x\ne\frac{\pi}{2}+k\pi$ e $\tan x\ne-\frac{\sqrt3}{3}\Rightarrow x\ne\frac56\pi+k\pi$.`),
+   s(R`N $=\cos2x\ge0$ per $-\frac{\pi}{4}\le x\le\frac{\pi}{4}$ e $\frac34\pi\le x\le\frac54\pi$.`,1),
+   s(R`D: $\tan x>-\frac{\sqrt3}{3}$: fuori da $\frac{\pi}{2}<x<\frac56\pi$ (e $+\pi$).`,2),
+   s(R`Quoziente $\le0$: discordi più gli zeri di N.`,2,true)],
+  ans:R`\frac{\pi}{4}+k\pi\le x<\frac{\pi}{2}+k\pi\ \lor\ \frac34\pi+k\pi\le x<\frac56\pi+k\pi` },
+
+{ n:590, pg:893, dom:'R', q:R`(\sin x+2)(3\cos x-3)\ge 0`, rel:'>=', test:true,
+  o:x=>(S(x)+2)*(3*C(x)-3),
+  fac:[f(R`\sin x+2`,x=>S(x)+2), f(R`3\cos x-3`,x=>3*C(x)-3)],
+  pts:['0'], ex:[],
+  steps:[
+   s(R`$\sin x+2\ge1>0$ sempre.`,1),
+   s(R`$3\cos x-3=3(\cos x-1)\le0$ sempre, nullo solo in $x=2k\pi$.`,2),
+   s(R`Il prodotto è $\le0$ ovunque: vale $\ge0$ solo dove è nullo.`,2,true)],
+  ans:R`x=2k\pi\quad\Rightarrow\ \textbf{risposta A}` },
+
+{ n:591, pg:893, dom:'R', q:R`\frac{1}{\cos x}< 1`, rel:'<', orel:'<',
+  o:x=>1/C(x)-1,
+  fac:[f(R`N=1-\cos x`,x=>1-C(x)), f(R`D=\cos x`,C,1)],
+  pts:['0','1/2','3/2'], ex:['1/2','3/2'],
+  steps:[
+   s(R`Portiamo tutto a sinistra: $\frac1{\cos x}-1<0\iff\frac{1-\cos x}{\cos x}<0$.`),
+   s(R`N: $1-\cos x\ge0$ sempre, nullo solo in $x=2k\pi$ (dove però il quoziente vale $0$, non $<0$).`,1),
+   s(R`Il segno lo decide solo D: serve $\cos x<0$.`,2),
+   s(R`Quindi $\frac1{\cos x}<1\iff\cos x<0$: sono equivalenti.`,2,true),
+   s(R`Invece $\frac1{|\cos x|}<1\iff|\cos x|>1$: impossibile, perché $|\cos x|\le1$.`)],
+  ans:R`\frac{\pi}{2}+2k\pi<x<\frac32\pi+2k\pi\ \ (\iff\cos x<0);\qquad \frac{1}{|\cos x|}<1:\ \text{impossibile}` },
+];
+const TAU=2*Math.PI, CIRCLED=[538,549,553,554,570,573];
+const $=id=>document.getElementById(id);
+function pp(p){if(typeof p==='object')return {v:p.v%TAU,u:p.u};let[n,d]=p.split('/');n=+n;d=d?+d:1;const v=(n*Math.PI/d)%TAU;
+ let u=n===0||n===2*d?'0':(n===1?'':n)+'π'+(d!==1?'/'+d:'');return{v,u};}
+const okRel=(v,r)=>r==='>'?v>0:r==='>='?v>=0:r==='<'?v<0:v<=0;
+function Fv(e,x){let v=1;for(const k of e.fac){const y=k.f(x);v=k.d?v/y:v*y;}return v;}
+function prep(e){
+ const m=new Map();e.pts.map(pp).forEach(p=>{const k=p.v.toFixed(9);if(!m.has(k))m.set(k,p)});
+ e.P=[...m.values()].sort((a,b)=>a.v-b.v);
+ e.X=e.ex.map(pp).map(p=>p.v);
+ const isX=v=>e.X.some(q=>Math.abs(q-v)<1e-9);
+ e.I=e.P.map((p,i)=>{const a=p.v,b=i+1<e.P.length?e.P[i+1].v:e.P[0].v+TAU;return{a,b,m:(a+b)/2}});
+ e.facS=e.fac.map(k=>({arcs:e.I.map(I=>({a:I.a,b:I.b,pos:k.f(I.m)>0})),
+   mk:e.P.map(p=>{const y=k.f(p.v);return {v:p.v,t:(!isFinite(y)||Math.abs(y)>1e6)?'ex':Math.abs(y)<1e-9?'z':null}}).filter(q=>q.t)}));
+ e.solA=e.I.map(I=>({a:I.a,b:I.b,in:okRel(Fv(e,I.m),e.rel)}));
+ e.solP=e.P.map((p,i)=>{let st;if(isX(p.v))st='ex';else{const v=Fv(e,p.v);st=Math.abs(v)<1e-9?(e.rel.length===2?'in':'out'):(okRel(v,e.rel)?'in':'out');}
+   const L=e.solA[(i-1+e.P.length)%e.P.length].in,Rr=e.solA[i].in;return{v:p.v,st,L,R:Rr}});
+ // state per step
+ let g=0,fin=false;e.st=e.steps.map(s=>{if(s.g!=null)g=s.g;if(s.fin)fin=true;return{g,fin}});
+}
+EX.forEach(prep);
+// ---------- SVG ----------
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);p&&p.appendChild(n);return n};
+const xy=(r,t)=>[r*Math.cos(t),-r*Math.sin(t)];
+function arcD(r,a,b){if(b-a>=TAU-1e-6){const m=a+Math.PI;return arcD(r,a,m)+' '+arcD(r,m,b)}const[x1,y1]=xy(r,a),[x2,y2]=xy(r,b);return `M${x1.toFixed(2)} ${y1.toFixed(2)} A${r} ${r} 0 ${b-a>Math.PI?1:0} 0 ${x2.toFixed(2)} ${y2.toFixed(2)}`}
+function radii(k){const r=[];for(let i=0;i<k;i++)r.push(62+i*28);return{r,fin:(k?r[k-1]:62)+36}}
+function draw(e,state,anim,prog){ // anim: index of ring being animated (0..k-1 factors, k = solution), prog 0..1
+ const svg=$('svg');svg.innerHTML='';const k=e.fac.length,{r,fin}=radii(k),RL=fin+28;
+ const sweep=prog*TAU;
+ el('line',{x1:-RL+10,y1:0,x2:RL-10,y2:0,stroke:'#d6d3cb','stroke-width':1},svg);el('line',{x1:0,y1:-RL+10,x2:0,y2:RL-10,stroke:'#d6d3cb','stroke-width':1},svg);
+ el('text',{x:RL-8,y:-6,'font-size':12,fill:'#999','text-anchor':'end'},svg).textContent='x';
+ // radial guides + labels
+ e.P.forEach(p=>{const[x,y]=xy(fin+8,p.v);el('line',{x1:0,y1:0,x2:x,y2:y,stroke:'#9fb3d1','stroke-dasharray':'3 4','stroke-width':1},svg);
+  const[lx,ly]=xy(RL+4,p.v);fracLabel(svg,lx,ly,p.u,Math.abs(Math.cos(p.v))<.3?'middle':Math.cos(p.v)>0?'start':'end');});
+ const visible=i=>i<state.g||(anim===i);
+ const lim=i=>anim===i?sweep:TAU+1;
+ // faint base rings
+ for(let i=0;i<k;i++)el('circle',{cx:0,cy:0,r:r[i],fill:'none',stroke:'#efece4','stroke-width':1},svg);
+ el('circle',{cx:0,cy:0,r:fin,fill:'none',stroke:'#efece4','stroke-width':1},svg);
+ e.facS.forEach((fs,i)=>{if(!visible(i))return;const L=lim(i);
+  fs.arcs.forEach(a=>{if(a.a>=L)return;const b=Math.min(a.b,L);
+   el('path',{d:arcD(r[i],a.a,b),fill:'none',stroke:a.pos?'var(--pos)':'var(--neg)','stroke-width':3.2,'stroke-dasharray':a.pos?'none':'7 5','stroke-linecap':'round'},svg);
+   if(a.b-a.a>.32&&(a.a+a.b)/2<L){const[x,y]=xy(r[i],(a.a+a.b)/2);el('circle',{cx:x,cy:y,r:8,fill:'#fff'},svg);
+    const t=el('text',{x,y:y+5,'font-size':15,'font-weight':800,fill:a.pos?'var(--pos)':'var(--neg)','text-anchor':'middle'},svg);t.textContent=a.pos?'+':'−';}});
+  fs.mk.forEach(m=>{if(m.v>L)return;const[x,y]=xy(r[i],m.v);el('circle',{cx:x,cy:y,r:4.2,fill:m.t==='z'?'#1d2433':'#fff',stroke:'#1f3a93','stroke-width':1.6},svg)});
+ });
+ if(state.fin||anim===k){const L=lim(k);
+  e.solA.forEach(a=>{if(!a.in||a.a>=L)return;el('path',{d:arcD(fin,a.a,Math.min(a.b,L)),fill:'none',stroke:'var(--sol)','stroke-width':8,'stroke-linecap':'butt',opacity:.9},svg)});
+  e.solP.forEach(p=>{if(p.v>L)return;const[x,y]=xy(fin,p.v);
+   if(p.st==='in'&&!(p.L&&p.R))el('circle',{cx:x,cy:y,r:6,fill:'var(--sol)'},svg);
+   else if(p.st!=='in'&&(p.L||p.R))el('circle',{cx:x,cy:y,r:5.5,fill:'#fff',stroke:'var(--sol)','stroke-width':2.5},svg);});
+ }
+ if(anim!=null&&prog<1){const rr=anim===k?fin:r[anim];const[x,y]=xy(rr+14,sweep);
+  el('line',{x1:0,y1:0,x2:x,y2:y,stroke:'var(--acc)','stroke-width':2.2},svg);el('circle',{cx:x,cy:y,r:5,fill:'var(--acc)'},svg);}
+ el('circle',{cx:0,cy:0,r:3,fill:'#1f3a93'},svg);
+ // legend rows
+ $('fl').querySelectorAll('div').forEach((d,i)=>d.classList.toggle('on',i<k?visible(i):(state.fin||anim===k)));
+}
+function fracLabel(svg,x,y,u,anc){const st={'font-family':'Kalam,cursive','font-size':16,fill:'#1f3a93','text-anchor':anc};
+ const m=u.match(/^(.*)\/(\d+)$/);
+ if(!m){el('text',Object.assign({x,y:y+5},st),svg).textContent=u;return}
+ const w=Math.max(m[1].length,m[2].length)*8+4;const cx=anc==='middle'?x:anc==='start'?x+w/2:x-w/2;
+ const s2=Object.assign({},st,{'text-anchor':'middle'});
+ el('text',Object.assign({x:cx,y:y-3},s2),svg).textContent=m[1];
+ el('line',{x1:cx-w/2,y1:y+1,x2:cx+w/2,y2:y+1,stroke:'#1f3a93','stroke-width':1.4,'stroke-linecap':'round'},svg);
+ el('text',Object.assign({x:cx,y:y+16},s2),svg).textContent=m[2];}
+let animTok=0;
+function animate(e,from,to){const tok=++animTok;const k=e.fac.length;const q=[];
+ for(let i=from.g;i<to.g;i++)q.push(i);if(to.fin&&!from.fin)q.push(k);
+ if(!q.length){draw(e,to);return}
+ let qi=0,t0=null;const D=1100;
+ const run=ts=>{if(tok!==animTok)return;if(t0==null)t0=ts;const p=Math.min(1,(ts-t0)/D);const ring=q[qi];
+  const st={g:Math.min(ring,to.g),fin:false};draw(e,st,ring,easeIO(p));
+  if(p<1)requestAnimationFrame(run);else{qi++;t0=null;if(qi<q.length)requestAnimationFrame(run);else draw(e,to);}};
+ requestAnimationFrame(run);}
+const easeIO=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+// ---------- UI ----------
+let cur=0,step=-1,timer=null;const seen=new Set();
+const MAC={'\\frac':'\\dfrac'};const tex=(s,disp)=>katex.renderToString(s,{displayMode:!!disp,throwOnError:false,macros:MAC});
+const rm=n=>renderMathInElement(n,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false,macros:MAC});
+function buildNav(){const groups=[[890,'Pag. 890 · in ℝ'],[892,'Pag. 892 · in [0; 2π]'],[893,'Pag. 893 · in ℝ']];let h='';
+ groups.forEach(([p,t])=>{h+=`<h3>${t}</h3><div class="grid">`+EX.map((e,i)=>e.pg===p?`<button data-i="${i}" class="${CIRCLED.includes(e.n)?'circ':''}">${e.n}</button>`:'').join('')+'</div>'});
+ h+=`<div class="leg">Cerchio interno → esterno: un fattore per circonferenza; l'ultima (verde) è la soluzione.</div>`;
+ $('nav').innerHTML=h;$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>load(+b.dataset.i));}
+function load(i){stop();cur=i;step=-1;const e=EX[i];
+ $('nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+ $('num').textContent=e.n+(e.test?' · TEST':'');$('dom').textContent=e.dom==='R'?'Risolvi in ℝ':'Risolvi in [0; 2π]';$('pg').textContent='pag. '+e.pg;
+ $('stmt').innerHTML=tex(e.q,true);$('steps').innerHTML='';$('ansbox').innerHTML='';
+ const {r,fin}=radii(e.fac.length);
+ $('fl').innerHTML=e.fac.map((k,j)=>`<div><span class="r">${j===0?'interna':j===e.fac.length-1?'esterna':'centrale'}</span>${tex(k.l)}${k.d?' <small style="color:#888">(denominatore)</small>':''}</div>`).join('')+`<div><span class="r" style="color:var(--sol)">soluzione</span><b style="color:var(--sol)">segno richiesto: ${({'>':'> 0','>=':'≥ 0','<':'< 0','<=':'≤ 0'})[e.rel]}</b></div>`;
+ draw(e,{g:0,fin:false});upd();}
+function upd(){const e=EX[cur],n=e.steps.length;$('bPrev').disabled=step<0;$('bNext').disabled=step>=n-1;
+ $('prog').style.width=((step+1)/n*100)+'%';}
+function go(t,instant){const e=EX[cur];t=Math.max(-1,Math.min(e.steps.length-1,t));if(t===step)return;
+ const from=step<0?{g:0,fin:false}:e.st[step],to=t<0?{g:0,fin:false}:e.st[t];
+ const box=$('steps');
+ if(t>step){for(let j=step+1;j<=t;j++){const d=document.createElement('div');d.className='step'+(instant?'':' enter');d.innerHTML=`<b>${j+1}</b><div>${e.steps[j].t.replace(/</g,'&lt;')}</div>`;rm(d);box.appendChild(d);
+   if(!instant)setTimeout(()=>d.scrollIntoView({block:'nearest',behavior:'smooth'}),50);}}
+ else{while(box.children.length>t+1)box.lastChild.remove();}
+ [...box.children].forEach((c,j)=>c.classList.toggle('cur',j===t));
+ step=t;
+ if(t>=0&&(t>from.g||1)&&!instant&&(to.g>from.g||(to.fin&&!from.fin)))animate(e,from,to);else{animTok++;draw(e,to);}
+ $('ansbox').innerHTML='';
+ if(t===e.steps.length-1){let h=`<div class="ans"><h4>Soluzione</h4><div class="m">${tex(e.ans)}</div>${e.alt?`<div class="alt">${tex(e.alt)}</div>`:''}${e.note?`<div class="note">⚠️ ${e.note}</div>`:''}</div>`;$('ansbox').innerHTML=h;
+  seen.add(cur);const b=$('nav').querySelector(`[data-i="${cur}"]`);b&&b.classList.add('done');}
+ upd();}
+function stop(){if(timer){clearInterval(timer);timer=null;$('bPlay').textContent='▶ Riproduci'}}
+function play(){if(timer){stop();return}const e=EX[cur];if(step>=e.steps.length-1)go(-1,true);$('bPlay').textContent='⏸ Pausa';go(step+1);
+ timer=setInterval(()=>{if(step>=EX[cur].steps.length-1){stop();return}go(step+1)},2800);}
+$('bNext').onclick=()=>{stop();go(step+1)};$('bPrev').onclick=()=>{stop();go(step-1)};$('bPlay').onclick=play;
+$('bAll').onclick=()=>{stop();const e=EX[cur];const from=step<0?{g:0,fin:false}:e.st[step];go(e.steps.length-1,true);animate(e,from,e.st[e.steps.length-1])};
+$('bReset').onclick=()=>{stop();go(-1)};
+$('exPrev').onclick=()=>load((cur-1+EX.length)%EX.length);$('exNext').onclick=()=>load((cur+1)%EX.length);
+document.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key===' '){ev.preventDefault();stop();go(step+1)}else if(ev.key==='ArrowLeft'){stop();go(step-1)}});
+buildNav();load(0);
+</script></body></html>
